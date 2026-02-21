@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&family=JetBrains+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand-primary: #2563eb;
+  --color-brand-secondary: #0ea5e9;
+  --color-brand-accent: #8b5cf6;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0a0a0a] text-zinc-100 antialiased;
+    font-family: var(--font-sans);
+  }
+  
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+}
+
+.glass-dark {
+  @apply bg-black/40 backdrop-blur-2xl border border-white/5;
+}
+
+.neumorphic-btn {
+  background: #2563eb;
+  box-shadow: 6px 6px 12px #0a2663,
+             -6px -6px 12px #4081ff;
+  @apply transition-all duration-300;
+}
+
+.neumorphic-btn:active {
+  box-shadow: inset 4px 4px 8px #0a2663,
+              inset -4px -4px 8px #4081ff;
+}
+
+.neumorphic-card {
+  background: #0a0a0a;
+  box-shadow: 10px 10px 20px #040404,
+             -10px -10px 20px #101010;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-sky-500 to-indigo-600;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s infinite ease-in-out;
+}
+
